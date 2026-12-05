@@ -1,0 +1,88 @@
+<Window x:Class="Cham.App.Views.FlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:infra="clr-namespace:Cham.App.Infrastructure"
+        Title="Cham"
+        Width="340"
+        SizeToContent="Height"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        Foreground="{DynamicResource Cham.TextPrimary}"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        Deactivated="OnDeactivated">
+
+    <Border Margin="12"
+            Background="{DynamicResource Cham.Card}"
+            BorderBrush="{DynamicResource Cham.CardStroke}"
+            BorderThickness="1"
+            CornerRadius="14"
+            Padding="16">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="3" Opacity="0.22" />
+        </Border.Effect>
+
+        <StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image Source="{Binding CurrentFlag}" Width="20" Height="20" />
+                <TextBlock Grid.Column="1" Text="{Binding CurrentText}" Margin="8,0,0,0"
+                           FontSize="12" VerticalAlignment="Center"
+                           Foreground="{DynamicResource Cham.TextSecondary}"
+                           TextTrimming="CharacterEllipsis" />
+            </Grid>
+
+            <Border Height="1" Background="{DynamicResource Cham.Divider}" Margin="0,12" />
+
+            <Grid Visibility="{Binding HasSelection, Converter={StaticResource BoolToVis}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Width="44" Height="44" CornerRadius="22" ClipToBounds="True"
+                        Background="{DynamicResource Cham.ChipBg}" VerticalAlignment="Top">
+                    <Image Source="{Binding SelectedFlag}" Stretch="UniformToFill" />
+                </Border>
+                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                    <TextBlock Text="{Binding SelectedName}" FontSize="15" FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding SelectedMeta}" FontSize="11.5" Margin="0,2,0,0"
+                               Foreground="{DynamicResource Cham.TextSecondary}" />
+                    <TextBlock Text="{Binding SelectedZoneDetail}" FontSize="11.5" Margin="0,4,0,0"
+                               Foreground="{DynamicResource Cham.TextSecondary}" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding SelectedLanguageDetail}" FontSize="11.5" Margin="0,2,0,0"
+                               Foreground="{DynamicResource Cham.TextSecondary}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[nav.pickCountry]}"
+                       Style="{StaticResource Muted}" Margin="0,4,0,0"
+                       Visibility="{Binding HasSelection, Converter={StaticResource InverseBoolToVis}}" />
+
+            <Button Style="{StaticResource PrimaryButton}" Height="34" Margin="0,14,0,0"
+                    Command="{Binding ApplyAsyncCommand}"
+                    Visibility="{Binding HasSelection, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="Checkmark24" FontSize="14" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[action.apply]}"
+                               Margin="7,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Button Style="{StaticResource SecondaryButton}" Height="34" Margin="0,8,0,0"
+                    Click="OnOpenMain"
+                    Content="{Binding Source={x:Static infra:Loc.Inst}, Path=[flyout.open]}" />
+
+            <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[flyout.autoHint]}"
+                       Style="{StaticResource Caption}" Margin="2,10,0,0" TextWrapping="Wrap"
+                       Visibility="{Binding AutoSwitchEnabled, Converter={StaticResource BoolToVis}}" />
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,45 @@
+# Build output
+bin/
+obj/
+out/
+publish/
+artifacts/
+
+# Local build helpers (created by tools/fetch_packages.py)
+.nuget-packages/
+packages/feed/
+tools/.cache/
+tools/runner/
+tools/runner-net/
+
+# Python tooling
+.venv*/
+__pycache__/
+*.pyc
+
+# Test and render scratch space
+_scratch/
+TestResults/
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# Installer output
+installer/Output/
+*.exe.bak
+
+# local release artifacts
+*.zip
+SHA256SUMS.txt
+
+# Release payloads kept only locally
+dist/
+
+# Stray release folders
+Cham-*-win-x64/
+publish/
+

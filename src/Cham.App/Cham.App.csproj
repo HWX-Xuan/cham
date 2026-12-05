@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Cham</AssemblyName>
+    <RootNamespace>Cham.App</RootNamespace>
+    <ApplicationIcon>Assets\cham.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <SatelliteResourceLanguages>en;zh-Hans</SatelliteResourceLanguages>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" SubType="Designer" Generator="MSBuild:Compile" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WPF-UI" Version="4.0.3" />
+    <PackageReference Include="H.NotifyIcon.Wpf" Version="2.3.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cham.Core\Cham.Core.csproj" />
+
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\cham.ico" />
+    <Resource Include="Assets\cham-256.png" />
+    <Resource Include="Assets\cham-tray.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\data\*.json" Link="data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\flags\circle\*.png" Link="flags\circle\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\flags\rect\*.png" Link="flags\rect\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The helper is a separate executable; build it first, then copy it beside Cham.exe. -->
+  <Target Name="BuildHelper" BeforeTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(_IsPublishing)' != 'true'">
+    <MSBuild Projects="$(MSBuildThisFileDirectory)..\Cham.Helper\Cham.Helper.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration)" />
+  </Target>
+
+  <!-- Ship the elevated helper next to Cham.exe so UAC can start it from here. -->
+  <Target Name="CopyHelperBesideApp" AfterTargets="Build">
+    <ItemGroup>
+      <HelperPayload Include="$(MSBuildThisFileDirectory)..\Cham.Helper\bin\$(Configuration)\net8.0-windows\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(HelperPayload)"
+          DestinationFiles="@(HelperPayload->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true"
+          Condition="'@(HelperPayload)' != ''" />
+  </Target>
+
+</Project>

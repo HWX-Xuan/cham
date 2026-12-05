@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Derive version
+        id: version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if (-not $tag.StartsWith("v")) { $tag = "v0.0.0" }
+          $version = $tag.TrimStart("v")
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: Test
+        run: dotnet test tests/Cham.Core.Tests/Cham.Core.Tests.csproj -c Release
+
+      - name: Publish app and helper
+        shell: pwsh
+        run: |
+          $v = "${{ steps.version.outputs.version }}"
+          dotnet publish src/Cham.App/Cham.App.csproj -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:Version=$v -p:DebugType=none -o publish
+          dotnet publish src/Cham.Helper/Cham.Helper.csproj -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:Version=$v -p:DebugType=none -o publish
+          if (-not (Test-Path publish/Cham.exe)) { throw "Cham.exe missing" }
+          if (-not (Test-Path publish/Cham.Helper.exe)) { throw "Cham.Helper.exe missing" }
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          $v = "${{ steps.version.outputs.version }}"
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$v" installer/cham.iss
+          if (-not (Test-Path "installer/Output/Cham-Setup-$v.exe")) { throw "installer output missing" }
+
+      - name: Portable zip
+        shell: pwsh
+        run: |
+          $v = "${{ steps.version.outputs.version }}"
+          Compress-Archive -Path publish/* -DestinationPath "Cham-$v-win-x64.zip"
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          $v = "${{ steps.version.outputs.version }}"
+          $files = @("installer/Output/Cham-Setup-$v.exe", "Cham-$v-win-x64.zip")
+          $lines = foreach ($f in $files) {
+            $hash = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+            "$hash  $(Split-Path $f -Leaf)"
+          }
+          $lines | Set-Content SHA256SUMS.txt -Encoding utf8
+          Get-Content SHA256SUMS.txt
+
+      - name: Release notes
+        shell: pwsh
+        run: |
+          $v = "${{ steps.version.outputs.version }}"
+          $body = @"
+          Cham $v — Windows 10 1809+ / Windows 11, x64.
+
+          - ``Cham-Setup-$v.exe``: installer (Inno Setup)
+          - ``Cham-$v-win-x64.zip``: portable build
+          - ``SHA256SUMS.txt``: checksums
+
+          The build is not code-signed, so SmartScreen may warn on first run.
+          "@
+          $body | Set-Content release-notes.md -Encoding utf8
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Cham ${{ steps.version.outputs.version }}
+          body_path: release-notes.md
+          draft: false
+          prerelease: ${{ contains(steps.version.outputs.version, '-') }}
+          files: |
+            installer/Output/Cham-Setup-${{ steps.version.outputs.version }}.exe
+            Cham-${{ steps.version.outputs.version }}-win-x64.zip
+            SHA256SUMS.txt

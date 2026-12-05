@@ -1,0 +1,160 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+
+    <s:String x:Key="app.name">Cham</s:String>
+    <s:String x:Key="app.tagline">一个开关，切换时区与语言</s:String>
+
+    <s:String x:Key="nav.search.placeholder">搜索国家 / 城市 / 拼音 / ISO 代码</s:String>
+    <s:String x:Key="filter.all">全部</s:String>
+    <s:String x:Key="filter.favorites">常用</s:String>
+
+    <s:String x:Key="action.detect">识别 IP</s:String>
+    <s:String x:Key="action.detecting">识别中</s:String>
+    <s:String x:Key="action.apply">应用到系统</s:String>
+    <s:String x:Key="action.settings">设置</s:String>
+    <s:String x:Key="action.close">关闭</s:String>
+    <s:String x:Key="action.save">保存</s:String>
+    <s:String x:Key="action.cancel">取消</s:String>
+    <s:String x:Key="action.addFavorite">设为常用</s:String>
+    <s:String x:Key="action.removeFavorite">取消常用</s:String>
+    <s:String x:Key="action.openApp">打开主界面</s:String>
+    <s:String x:Key="action.exit">退出</s:String>
+    <s:String x:Key="action.retry">重试</s:String>
+    <s:String x:Key="action.useThis">使用这个国家</s:String>
+    <s:String x:Key="action.manualIp">手动输入 IP</s:String>
+    <s:String x:Key="action.clear">清空</s:String>
+
+    <s:String x:Key="label.timezone">时区</s:String>
+    <s:String x:Key="label.language">语言</s:String>
+    <s:String x:Key="label.setUiLanguage">同时切换 Windows 显示语言</s:String>
+    <s:String x:Key="label.currentState">系统当前</s:String>
+    <s:String x:Key="label.detected">IP 定位</s:String>
+    <s:String x:Key="label.dataVersion">数据</s:String>
+    <s:String x:Key="label.zoneCount">{0} 个时区</s:String>
+    <s:String x:Key="label.notAdmin">当前未提权，修改时区时会弹出 UAC 授权窗口</s:String>
+    <s:String x:Key="label.admin">管理员权限</s:String>
+    <s:String x:Key="label.official">官方</s:String>
+    <s:String x:Key="label.percentage">使用人口 {0}%</s:String>
+    <s:String x:Key="label.detectedPlace">{0} · {1}</s:String>
+    <s:String x:Key="label.consensus">{0} 个服务结果一致</s:String>
+    <s:String x:Key="label.conflict">服务结果不一致，请选择</s:String>
+    <s:String x:Key="label.failed">未能识别</s:String>
+    <s:String x:Key="label.noCountries">没有匹配的国家</s:String>
+    <s:String x:Key="label.favoritesEmpty">点击国家详情里的星标，把它加入常用</s:String>
+    <s:String x:Key="label.langRestart">显示语言需要重新登录才能完全生效</s:String>
+    <s:String x:Key="label.otherZones">该国家/地区还使用</s:String>
+
+    <s:String x:Key="status.ready">就绪</s:String>
+    <s:String x:Key="status.applying">正在应用…</s:String>
+    <s:String x:Key="status.detecting">正在识别 IP…</s:String>
+    <s:String x:Key="status.applied">已切换到 {0}</s:String>
+    <s:String x:Key="status.partial">部分修改未成功</s:String>
+    <s:String x:Key="status.tzOnly">已切换时区，语言未改动</s:String>
+    <s:String x:Key="status.autoSwitched">检测到国家变化，已自动切换到 {0}</s:String>
+
+    <s:String x:Key="error.elevationCancelled">你取消了管理员授权</s:String>
+    <s:String x:Key="error.helperMissing">找不到 Cham.Helper.exe，请重新安装</s:String>
+    <s:String x:Key="error.helperUnavailable">无法启动管理员辅助进程</s:String>
+    <s:String x:Key="error.timeZoneApplyFailed">时区修改失败</s:String>
+    <s:String x:Key="error.languagePackMissing">系统未安装该语言包，请先在“设置 → 时间和语言 → 语言”中添加</s:String>
+    <s:String x:Key="error.languageApplyFailed">语言修改失败</s:String>
+    <s:String x:Key="error.invalidLanguageTag">语言标签无效</s:String>
+    <s:String x:Key="error.geoFailed">所有 IP 服务都不可用，请检查网络或手动输入 IP</s:String>
+    <s:String x:Key="error.invalidIp">请输入有效的 IP 地址</s:String>
+    <s:String x:Key="error.applyFailed">应用失败</s:String>
+    <s:String x:Key="error.unknown">未知错误</s:String>
+
+    <s:String x:Key="settings.title">设置</s:String>
+    <s:String x:Key="settings.general">通用</s:String>
+    <s:String x:Key="settings.behavior">自动切换</s:String>
+    <s:String x:Key="settings.about">关于</s:String>
+    <s:String x:Key="settings.uiLanguage">界面语言</s:String>
+    <s:String x:Key="settings.uiLanguage.auto">跟随系统</s:String>
+    <s:String x:Key="settings.theme">主题</s:String>
+    <s:String x:Key="settings.theme.auto">跟随系统</s:String>
+    <s:String x:Key="settings.theme.light">浅色</s:String>
+    <s:String x:Key="settings.theme.dark">深色</s:String>
+    <s:String x:Key="settings.provider">IP 定位服务</s:String>
+    <s:String x:Key="settings.provider.auto">自动（并行 4 个服务）</s:String>
+    <s:String x:Key="settings.startupDetect">启动时自动识别 IP</s:String>
+    <s:String x:Key="settings.autoSwitch">国家变化时自动切换</s:String>
+    <s:String x:Key="settings.autoSwitchHint">仅当检测到的国家与当前不同、且距上次自动切换超过 10 分钟时触发</s:String>
+    <s:String x:Key="settings.notify">自动切换后发送通知</s:String>
+    <s:String x:Key="settings.launchOnStartup">开机自动启动</s:String>
+    <s:String x:Key="settings.minimizeToTray">关闭窗口时最小化到托盘</s:String>
+    <s:String x:Key="settings.version">版本</s:String>
+    <s:String x:Key="settings.dataVersion">数据</s:String>
+    <s:String x:Key="settings.repo">查看源码</s:String>
+    <s:String x:Key="settings.license">MIT 许可证</s:String>
+    <s:String x:Key="settings.saved">设置已自动保存</s:String>
+
+    <s:String x:Key="tray.open">打开 Cham</s:String>
+    <s:String x:Key="tray.favorites">常用国家</s:String>
+    <s:String x:Key="tray.autoSwitch">自动切换</s:String>
+    <s:String x:Key="tray.exit">退出</s:String>
+    <s:String x:Key="tray.noFavorites">（暂无常用国家）</s:String>
+
+    <s:String x:Key="flyout.title">常用国家</s:String>
+    <s:String x:Key="flyout.current">当前</s:String>
+
+    <s:String x:Key="toast.applied">已切换到 {0}</s:String>
+    <s:String x:Key="toast.failed">切换失败：{0}</s:String>
+
+    <s:String x:Key="detect.title">IP 定位结果</s:String>
+    <s:String x:Key="detect.failed">识别失败</s:String>
+
+    <s:String x:Key="nav.noResults">没有匹配的国家</s:String>
+    <s:String x:Key="nav.pickCountry">在左侧选择一个国家，查看它的时区和语言</s:String>
+    <s:String x:Key="action.favorite">收藏</s:String>
+    <s:String x:Key="action.theme">切换主题</s:String>
+    <s:String x:Key="action.language">切换界面语言</s:String>
+    <s:String x:Key="detect.manualPlaceholder">或输入 IP 地址，例如 203.0.113.7</s:String>
+    <s:String x:Key="detect.manualButton">定位此 IP</s:String>
+    <s:String x:Key="detect.idle">尚未进行识别。Cham 会同时询问多个接口，只采用它们一致的结果。</s:String>
+    <s:String x:Key="flyout.open">打开 Cham</s:String>
+    <s:String x:Key="flyout.autoHint">自动切换已开启：仅当识别到的国家发生变化时才会跟随切换。</s:String>
+    <s:String x:Key="settings.subtitle">所有数据仅保存在本机，不会上传。</s:String>
+    <s:String x:Key="settings.section.appearance">外观</s:String>
+    <s:String x:Key="settings.language">界面语言</s:String>
+    <s:String x:Key="settings.section.behaviour">启动与托盘</s:String>
+    <s:String x:Key="settings.launchOnStartupHint">登录 Windows 时自动启动 Cham。</s:String>
+    <s:String x:Key="settings.autoDetect">启动时识别我的 IP</s:String>
+    <s:String x:Key="settings.autoDetectHint">打开 Cham 时向接口查询一次位置。</s:String>
+    <s:String x:Key="settings.minimizeToTrayHint">关闭窗口后 Cham 继续在通知区域运行。</s:String>
+    <s:String x:Key="settings.section.automation">自动化</s:String>
+    <s:String x:Key="settings.privacy">Cham 通过第三方地理位置接口读取你的公网 IP。仅发送 IP，不包含任何账号、历史记录或标识信息。</s:String>
+    <s:String x:Key="settings.lang.auto">跟随系统</s:String>
+    <s:String x:Key="settings.lang.zh">简体中文</s:String>
+    <s:String x:Key="settings.lang.en">English</s:String>
+
+    <s:String x:Key="action.detectIp">识别我的位置</s:String>
+    <s:String x:Key="settings.section.about">关于</s:String>
+
+    <s:String x:Key="tray.hintTitle">Cham 在通知区域运行</s:String>
+    <s:String x:Key="tray.hintMessage">关闭窗口不会退出；托盘图标在任务栏右下角，可能收在「^」里。右键图标可快速切换或退出。</s:String>
+    <s:String x:Key="nav.noFavorites">还没有常用国家。
+在「全部」里右键任意国家即可添加。</s:String>
+    <s:String x:Key="nav.noMatch">没有找到匹配的国家。
+换个关键词试试。</s:String>
+
+    <s:String x:Key="settings.autoDetectMaster">启用 IP 自动检测</s:String>
+    <s:String x:Key="settings.autoDetectMasterHint">关闭后不会在启动或网络变化时查询 IP；手动“识别我的位置”仍可使用。</s:String>
+    <s:String x:Key="settings.confirmOnly">切换前先询问</s:String>
+    <s:String x:Key="settings.confirmOnlyHint">只发送通知，由你决定是否切换时区和语言。</s:String>
+    <s:String x:Key="toast.detected">检测到 {0}。打开 Cham，点击“应用到系统”即可切换。</s:String>
+    <s:String x:Key="status.confirmSwitch">已检测到新国家，等待你确认</s:String>
+    <s:String x:Key="settings.trayMode">托盘图标</s:String>
+    <s:String x:Key="settings.trayMode.brand">Cham 品牌图标</s:String>
+    <s:String x:Key="settings.trayMode.favorites">收藏国家的国旗</s:String>
+    <s:String x:Key="settings.trayCount">显示数量</s:String>
+    <s:String x:Key="settings.trayCountHint">按“常用”里的顺序显示前几个收藏，最多 5 个。</s:String>
+    <s:String x:Key="action.moveUp">上移</s:String>
+    <s:String x:Key="action.moveDown">下移</s:String>
+
+    <s:String x:Key="language.skip">不切换语言</s:String>
+    <s:String x:Key="action.switchTo">切换到 {0}</s:String>
+    <s:String x:Key="label.elevationHint">需要管理员权限才能修改系统时区，否则可能无法启动或应用。</s:String>
+    <s:String x:Key="action.restartElevated">以管理员身份重启</s:String>
+    <s:String x:Key="tray.countries">快捷切换</s:String>
+</ResourceDictionary>

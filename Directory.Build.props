@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Version>0.1.3</Version>
+    <Authors>HWX_Xuan</Authors>
+    <Company>HWX_Xuan</Company>
+    <Product>Cham</Product>
+    <AssemblyTitle>Cham</AssemblyTitle>
+    <Description>Switch the Windows time zone and UI language in one click.</Description>
+    <Copyright>Copyright (c) 2026 HWX_Xuan</Copyright>
+    <RepositoryUrl>https://github.com/HWX_Xuan/Cham</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

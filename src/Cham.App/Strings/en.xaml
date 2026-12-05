@@ -1,0 +1,160 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+
+    <s:String x:Key="app.name">Cham</s:String>
+    <s:String x:Key="app.tagline">One switch for your time zone and language</s:String>
+
+    <s:String x:Key="nav.search.placeholder">Search country, city, pinyin or ISO code</s:String>
+    <s:String x:Key="filter.all">All</s:String>
+    <s:String x:Key="filter.favorites">Pinned</s:String>
+
+    <s:String x:Key="action.detect">Detect IP</s:String>
+    <s:String x:Key="action.detecting">Detecting</s:String>
+    <s:String x:Key="action.apply">Apply to Windows</s:String>
+    <s:String x:Key="action.settings">Settings</s:String>
+    <s:String x:Key="action.close">Close</s:String>
+    <s:String x:Key="action.save">Save</s:String>
+    <s:String x:Key="action.cancel">Cancel</s:String>
+    <s:String x:Key="action.addFavorite">Pin this country</s:String>
+    <s:String x:Key="action.removeFavorite">Unpin</s:String>
+    <s:String x:Key="action.openApp">Open Cham</s:String>
+    <s:String x:Key="action.exit">Quit</s:String>
+    <s:String x:Key="action.retry">Retry</s:String>
+    <s:String x:Key="action.useThis">Use this country</s:String>
+    <s:String x:Key="action.manualIp">Enter an IP</s:String>
+    <s:String x:Key="action.clear">Clear</s:String>
+
+    <s:String x:Key="label.timezone">Time zone</s:String>
+    <s:String x:Key="label.language">Language</s:String>
+    <s:String x:Key="label.setUiLanguage">Also switch the Windows display language</s:String>
+    <s:String x:Key="label.currentState">Current</s:String>
+    <s:String x:Key="label.detected">IP location</s:String>
+    <s:String x:Key="label.dataVersion">Data</s:String>
+    <s:String x:Key="label.zoneCount">{0} zones</s:String>
+    <s:String x:Key="label.notAdmin">Running unelevated — changing the time zone will show a UAC prompt</s:String>
+    <s:String x:Key="label.admin">Administrator</s:String>
+    <s:String x:Key="label.official">official</s:String>
+    <s:String x:Key="label.percentage">{0}% of speakers</s:String>
+    <s:String x:Key="label.detectedPlace">{0} · {1}</s:String>
+    <s:String x:Key="label.consensus">{0} services agree</s:String>
+    <s:String x:Key="label.conflict">Services disagree — pick one</s:String>
+    <s:String x:Key="label.failed">Not detected</s:String>
+    <s:String x:Key="label.noCountries">No matching country</s:String>
+    <s:String x:Key="label.favoritesEmpty">Star a country in its details to pin it here</s:String>
+    <s:String x:Key="label.langRestart">The display language fully applies after signing out</s:String>
+    <s:String x:Key="label.otherZones">Also used here</s:String>
+
+    <s:String x:Key="status.ready">Ready</s:String>
+    <s:String x:Key="status.applying">Applying…</s:String>
+    <s:String x:Key="status.detecting">Detecting your IP…</s:String>
+    <s:String x:Key="status.applied">Switched to {0}</s:String>
+    <s:String x:Key="status.partial">Some changes failed</s:String>
+    <s:String x:Key="status.tzOnly">Time zone switched, language untouched</s:String>
+    <s:String x:Key="status.autoSwitched">Country changed — switched to {0} automatically</s:String>
+
+    <s:String x:Key="error.elevationCancelled">You cancelled the administrator prompt</s:String>
+    <s:String x:Key="error.helperMissing">Cham.Helper.exe is missing — reinstall the app</s:String>
+    <s:String x:Key="error.helperUnavailable">Could not start the elevated helper</s:String>
+    <s:String x:Key="error.timeZoneApplyFailed">Changing the time zone failed</s:String>
+    <s:String x:Key="error.languagePackMissing">That language pack is not installed. Add it in Settings → Time &amp; language → Language</s:String>
+    <s:String x:Key="error.languageApplyFailed">Changing the language failed</s:String>
+    <s:String x:Key="error.invalidLanguageTag">Invalid language tag</s:String>
+    <s:String x:Key="error.geoFailed">No IP service answered. Check your connection or enter an IP manually</s:String>
+    <s:String x:Key="error.invalidIp">Enter a valid IP address</s:String>
+    <s:String x:Key="error.applyFailed">Apply failed</s:String>
+    <s:String x:Key="error.unknown">Unknown error</s:String>
+
+    <s:String x:Key="settings.title">Settings</s:String>
+    <s:String x:Key="settings.general">General</s:String>
+    <s:String x:Key="settings.behavior">Automatic switching</s:String>
+    <s:String x:Key="settings.about">About</s:String>
+    <s:String x:Key="settings.uiLanguage">Interface language</s:String>
+    <s:String x:Key="settings.uiLanguage.auto">Follow system</s:String>
+    <s:String x:Key="settings.theme">Appearance</s:String>
+    <s:String x:Key="settings.theme.auto">Follow system</s:String>
+    <s:String x:Key="settings.theme.light">Light</s:String>
+    <s:String x:Key="settings.theme.dark">Dark</s:String>
+    <s:String x:Key="settings.provider">IP location service</s:String>
+    <s:String x:Key="settings.provider.auto">Automatic (4 services in parallel)</s:String>
+    <s:String x:Key="settings.startupDetect">Detect IP at startup</s:String>
+    <s:String x:Key="settings.autoSwitch">Switch when the country changes</s:String>
+    <s:String x:Key="settings.autoSwitchHint">Only when the detected country differs and 10 minutes have passed since the last automatic switch</s:String>
+    <s:String x:Key="settings.notify">Notify after an automatic switch</s:String>
+    <s:String x:Key="settings.launchOnStartup">Start with Windows</s:String>
+    <s:String x:Key="settings.minimizeToTray">Close to the tray instead of quitting</s:String>
+    <s:String x:Key="settings.version">Version</s:String>
+    <s:String x:Key="settings.dataVersion">Data</s:String>
+    <s:String x:Key="settings.repo">Source code</s:String>
+    <s:String x:Key="settings.license">MIT license</s:String>
+    <s:String x:Key="settings.saved">Settings are saved automatically</s:String>
+
+    <s:String x:Key="tray.open">Open Cham</s:String>
+    <s:String x:Key="tray.favorites">Pinned countries</s:String>
+    <s:String x:Key="tray.autoSwitch">Automatic switching</s:String>
+    <s:String x:Key="tray.exit">Quit</s:String>
+    <s:String x:Key="tray.noFavorites">(no pinned countries)</s:String>
+
+    <s:String x:Key="flyout.title">Pinned</s:String>
+    <s:String x:Key="flyout.current">Now</s:String>
+
+    <s:String x:Key="toast.applied">Switched to {0}</s:String>
+    <s:String x:Key="toast.failed">Switch failed: {0}</s:String>
+
+    <s:String x:Key="detect.title">IP location</s:String>
+    <s:String x:Key="detect.failed">Detection failed</s:String>
+
+    <s:String x:Key="nav.noResults">No countries match your search</s:String>
+    <s:String x:Key="nav.pickCountry">Pick a country on the left to see its time zone and language</s:String>
+    <s:String x:Key="action.favorite">Favorite</s:String>
+    <s:String x:Key="action.theme">Toggle theme</s:String>
+    <s:String x:Key="action.language">Switch UI language</s:String>
+    <s:String x:Key="detect.manualPlaceholder">Or type an IP address, e.g. 203.0.113.7</s:String>
+    <s:String x:Key="detect.manualButton">Locate this IP</s:String>
+    <s:String x:Key="detect.idle">Detection has not run yet. Cham asks every provider and only adopts an answer they agree on.</s:String>
+    <s:String x:Key="flyout.open">Open Cham</s:String>
+    <s:String x:Key="flyout.autoHint">Automatic switching is on: Cham only follows a detected country when it changes.</s:String>
+    <s:String x:Key="settings.subtitle">Everything is stored on this PC. Nothing is uploaded.</s:String>
+    <s:String x:Key="settings.section.appearance">Appearance</s:String>
+    <s:String x:Key="settings.language">Interface language</s:String>
+    <s:String x:Key="settings.section.behaviour">Startup &amp; tray</s:String>
+    <s:String x:Key="settings.launchOnStartupHint">Start Cham when you sign in to Windows.</s:String>
+    <s:String x:Key="settings.autoDetect">Locate my IP at startup</s:String>
+    <s:String x:Key="settings.autoDetectHint">Ask the providers once when Cham opens.</s:String>
+    <s:String x:Key="settings.minimizeToTrayHint">Closing the window keeps Cham running in the notification area.</s:String>
+    <s:String x:Key="settings.section.automation">Automation</s:String>
+    <s:String x:Key="settings.privacy">Cham reads your public IP from third-party geo providers. Only the IP is sent; no account, history or identifiers.</s:String>
+    <s:String x:Key="settings.lang.auto">Follow system</s:String>
+    <s:String x:Key="settings.lang.zh">简体中文</s:String>
+    <s:String x:Key="settings.lang.en">English</s:String>
+
+    <s:String x:Key="action.detectIp">Detect my location</s:String>
+    <s:String x:Key="settings.section.about">About</s:String>
+
+    <s:String x:Key="tray.hintTitle">Cham is running in the notification area</s:String>
+    <s:String x:Key="tray.hintMessage">Closing the window keeps Cham running. The tray icon lives near the clock and may be tucked under "^". Right-click it to switch or exit.</s:String>
+    <s:String x:Key="nav.noFavorites">No favorites yet.
+Right-click any country under "All" to add one.</s:String>
+    <s:String x:Key="nav.noMatch">No countries matched.
+Try a different keyword.</s:String>
+
+    <s:String x:Key="settings.autoDetectMaster">Enable IP detection</s:String>
+    <s:String x:Key="settings.autoDetectMasterHint">When off, Cham never contacts an IP service on startup or when the network changes. Manual detection still works.</s:String>
+    <s:String x:Key="settings.confirmOnly">Ask before switching</s:String>
+    <s:String x:Key="settings.confirmOnlyHint">Only send a notification; you decide whether to apply the time zone and language.</s:String>
+    <s:String x:Key="toast.detected">Detected {0}. Open Cham and choose “Apply” to switch.</s:String>
+    <s:String x:Key="status.confirmSwitch">New country detected, waiting for your confirmation</s:String>
+    <s:String x:Key="settings.trayMode">Tray icon</s:String>
+    <s:String x:Key="settings.trayMode.brand">Cham logo</s:String>
+    <s:String x:Key="settings.trayMode.favorites">Favourite country flags</s:String>
+    <s:String x:Key="settings.trayCount">How many</s:String>
+    <s:String x:Key="settings.trayCountHint">Shows the first favourites in your list order, up to five.</s:String>
+    <s:String x:Key="action.moveUp">Move up</s:String>
+    <s:String x:Key="action.moveDown">Move down</s:String>
+
+    <s:String x:Key="language.skip">Don't switch</s:String>
+    <s:String x:Key="action.switchTo">Switch to {0}</s:String>
+    <s:String x:Key="label.elevationHint">Cham needs administrator rights to change the system time zone. It may fail to start or apply changes otherwise.</s:String>
+    <s:String x:Key="action.restartElevated">Restart as administrator</s:String>
+    <s:String x:Key="tray.countries">Quick switch</s:String>
+</ResourceDictionary>

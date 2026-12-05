@@ -1,0 +1,292 @@
+<ui:FluentWindow x:Class="Cham.App.Views.SettingsWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:infra="clr-namespace:Cham.App.Infrastructure"
+                 Title="{Binding Source={x:Static infra:Loc.Inst}, Path=[action.settings]}"
+                 Width="600"
+                 Height="680"
+                 MinWidth="520"
+                 MinHeight="520"
+                 WindowStartupLocation="CenterOwner"
+                 WindowBackdropType="None"
+                 WindowCornerPreference="Round"
+                 Background="Transparent"
+                 Foreground="{DynamicResource Cham.TextPrimary}"
+                 FontFamily="Segoe UI Variable Text, Segoe UI"
+                 Icon="pack://application:,,,/Cham;component/Assets/cham.ico">
+
+    <Border Background="{DynamicResource Cham.WindowBg}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <ui:TitleBar Grid.Row="0"
+                         Title="{Binding Source={x:Static infra:Loc.Inst}, Path=[action.settings]}"
+                         Background="Transparent"
+                         Foreground="{DynamicResource Cham.TextPrimary}" />
+
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Margin="24,10,24,6">
+                    <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.subtitle]}"
+                               Style="{StaticResource Muted}" />
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,6,18,20">
+            <StackPanel MaxWidth="520" HorizontalAlignment="Left">
+
+                <!-- appearance -->
+                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.section.appearance]}"
+                           Style="{StaticResource SectionLabel}" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="220" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.theme]}"
+                                       VerticalAlignment="Center" FontSize="13" />
+                            <ComboBox Grid.Column="1" Height="40"
+                                      ItemsSource="{Binding ThemeChoices}"
+                                      DisplayMemberPath="Label"
+                                      SelectedValuePath="Value"
+                                      SelectedValue="{Binding Theme, Mode=TwoWay}" />
+                        </Grid>
+                        <Border Height="1" Background="{DynamicResource Cham.Divider}" Margin="0,12" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="220" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.language]}"
+                                       VerticalAlignment="Center" FontSize="13" />
+                            <ComboBox Grid.Column="1" Height="40"
+                                      ItemsSource="{Binding LanguageChoices}"
+                                      DisplayMemberPath="Label"
+                                      SelectedValuePath="Value"
+                                      SelectedValue="{Binding UiLanguageMode, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- behaviour -->
+                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.section.behaviour]}"
+                           Style="{StaticResource SectionLabel}" Margin="2,18,0,8" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.launchOnStartup]}"
+                                           FontSize="13" />
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.launchOnStartupHint]}"
+                                           Style="{StaticResource Caption}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ui:ToggleSwitch Grid.Column="1" VerticalAlignment="Center"
+                                             IsChecked="{Binding LaunchOnStartup, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Border Height="1" Background="{DynamicResource Cham.Divider}" Margin="0,12" />
+
+                        <Grid IsEnabled="{Binding CanDetect}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.autoDetect]}"
+                                           FontSize="13" />
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.autoDetectHint]}"
+                                           Style="{StaticResource Caption}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ui:ToggleSwitch Grid.Column="1" VerticalAlignment="Center"
+                                             IsChecked="{Binding AutoDetectOnStartup, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Border Height="1" Background="{DynamicResource Cham.Divider}" Margin="0,12" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.minimizeToTray]}"
+                                           FontSize="13" />
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.minimizeToTrayHint]}"
+                                           Style="{StaticResource Caption}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ui:ToggleSwitch Grid.Column="1" VerticalAlignment="Center"
+                                             IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Border Height="1" Background="{DynamicResource Cham.Divider}" Margin="0,12" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="200" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.trayMode]}"
+                                       FontSize="13" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" Height="40"
+                                      ItemsSource="{Binding TrayModeChoices}"
+                                      DisplayMemberPath="Label"
+                                      SelectedValuePath="Value"
+                                      SelectedValue="{Binding TrayIconMode, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Border Height="1" Background="{DynamicResource Cham.Divider}" Margin="0,12" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.trayCount]}"
+                                           FontSize="13" />
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.trayCountHint]}"
+                                           Style="{StaticResource Caption}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ComboBox Grid.Column="1" Width="80" Height="40" VerticalAlignment="Center"
+                                      ItemsSource="{Binding TrayCountChoices}"
+                                      SelectedItem="{Binding TrayFavoriteCount, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- automation -->
+                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.section.automation]}"
+                           Style="{StaticResource SectionLabel}" Margin="2,18,0,8" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.autoDetectMaster]}"
+                                           FontSize="13" />
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.autoDetectMasterHint]}"
+                                           Style="{StaticResource Caption}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ui:ToggleSwitch Grid.Column="1" VerticalAlignment="Center"
+                                             IsChecked="{Binding AutoDetectEnabled, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Border Height="1" Background="{DynamicResource Cham.Divider}" Margin="0,12" />
+
+                        <Grid IsEnabled="{Binding CanDetect}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.autoSwitch]}"
+                                           FontSize="13" />
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.autoSwitchHint]}"
+                                           Style="{StaticResource Caption}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ui:ToggleSwitch Grid.Column="1" VerticalAlignment="Center"
+                                             IsChecked="{Binding AutoSwitchEnabled, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Border Height="1" Background="{DynamicResource Cham.Divider}" Margin="0,12" />
+
+                        <Grid IsEnabled="{Binding CanAutoSwitchOptions}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.confirmOnly]}"
+                                           FontSize="13" />
+                                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.confirmOnlyHint]}"
+                                           Style="{StaticResource Caption}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ui:ToggleSwitch Grid.Column="1" VerticalAlignment="Center"
+                                             IsChecked="{Binding AutoSwitchConfirmOnly, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Border Height="1" Background="{DynamicResource Cham.Divider}" Margin="0,12" />
+
+                        <Grid IsEnabled="{Binding CanAutoSwitchOptions}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.notify]}"
+                                       FontSize="13" VerticalAlignment="Center" />
+                            <ui:ToggleSwitch Grid.Column="1" VerticalAlignment="Center"
+                                             IsChecked="{Binding NotifyOnAutoSwitch, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Border Height="1" Background="{DynamicResource Cham.Divider}" Margin="0,12" />
+
+                        <Grid IsEnabled="{Binding CanDetect}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="220" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.provider]}"
+                                       FontSize="13" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" Height="40"
+                                      ItemsSource="{Binding ProviderChoices}"
+                                      DisplayMemberPath="Label"
+                                      SelectedValuePath="Value"
+                                      SelectedValue="{Binding PreferredProvider, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- about -->
+                <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.section.about]}"
+                           Style="{StaticResource SectionLabel}" Margin="2,18,0,8" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="36" Height="36" CornerRadius="9" ClipToBounds="True">
+                                <Image Source="pack://application:,,,/Cham;component/Assets/cham-256.png" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Cham" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding VersionText}" Style="{StaticResource Caption}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="{Binding DataVersion}" Style="{StaticResource Caption}" Margin="0,12,0,0" />
+
+                        <TextBlock Text="{Binding Source={x:Static infra:Loc.Inst}, Path=[settings.privacy]}"
+                                   Style="{StaticResource Muted}" Margin="0,8,0,0" TextWrapping="Wrap" />
+
+                        <TextBlock Margin="0,6,0,0" FontSize="12">
+                            <Hyperlink NavigateUri="https://github.com/HWX-Xuan/cham"
+                                       RequestNavigate="OnOpenRepository"
+                                       Foreground="{DynamicResource Cham.Accent}">github.com/HWX-Xuan/cham</Hyperlink>
+                            <Run Text="  ·  MIT" Foreground="{DynamicResource Cham.TextTertiary}" />
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Border>
+</ui:FluentWindow>

@@ -1,0 +1,22 @@
+{
+  "packages": {
+    "WPF-UI": "4.0.3",
+    "H.NotifyIcon.Wpf": "2.3.0",
+    "CommunityToolkit.Mvvm": "8.3.2",
+    "xunit": "2.9.2",
+    "xunit.runner.visualstudio": "2.8.2",
+    "Microsoft.NET.Test.Sdk": "17.12.0"
+  },
+  "framework_packs": [
+    "Microsoft.NETCore.App.Ref 8.0.32",
+    "Microsoft.WindowsDesktop.App.Ref 8.0.32",
+    "Microsoft.AspNetCore.App.Ref 8.0.32",
+    "Microsoft.NETCore.App.Host.win-x64 8.0.32"
+  ],
+  "publish_packs": [
+    "Microsoft.NETCore.App.Runtime.win-x64 8.0.32",
+    "Microsoft.WindowsDesktop.App.Runtime.win-x64 8.0.32",
+    "Microsoft.AspNetCore.App.Runtime.win-x64 8.0.32",
+    "Microsoft.NET.ILLink.Tasks 8.0.32"
+  ]
+}
