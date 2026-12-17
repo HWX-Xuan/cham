@@ -19,7 +19,7 @@ public sealed class GeoResolver : IDisposable
     {
         var handler = new HttpClientHandler { AutomaticDecompression = System.Net.DecompressionMethods.All };
         var client = new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("Cham/0.1 (+https://github.com/HWX_Xuan/Cham)");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("Cham/0.1 (+https://github.com/HWX-Xuan/cham)");
         client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
         return client;
     }

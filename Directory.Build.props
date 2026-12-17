@@ -11,7 +11,7 @@
     <AssemblyTitle>Cham</AssemblyTitle>
     <Description>Switch the Windows time zone and UI language in one click.</Description>
     <Copyright>Copyright (c) 2026 HWX_Xuan</Copyright>
-    <RepositoryUrl>https://github.com/HWX_Xuan/Cham</RepositoryUrl>
+    <RepositoryUrl>https://github.com/HWX-Xuan/cham</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <Deterministic>true</Deterministic>
   </PropertyGroup>

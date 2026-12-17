@@ -8,7 +8,7 @@
 
 #define MyAppName "Cham"
 #define MyAppPublisher "HWX_Xuan"
-#define MyAppUrl "https://github.com/HWX_Xuan/Cham"
+#define MyAppUrl "https://github.com/HWX-Xuan/cham"
 #define MyAppExeName "Cham.exe"
 
 [Setup]
